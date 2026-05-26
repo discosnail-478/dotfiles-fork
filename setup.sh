@@ -2,9 +2,9 @@
 set -euo pipefail
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
-info()    { printf "  \033[0;34m→\033[0m %s\n" "$*"; }
+info() { printf "  \033[0;34m→\033[0m %s\n" "$*"; }
 success() { printf "  \033[0;32m✓\033[0m %s\n" "$*"; }
-warn()    { printf "  \033[0;33m⚠\033[0m %s\n" "$*"; }
+warn() { printf "  \033[0;33m⚠\033[0m %s\n" "$*"; }
 
 # ── Xcode CLI tools ───────────────────────────────────────────────────────────
 if ! xcode-select -p &>/dev/null; then
@@ -31,25 +31,25 @@ brew update --quiet
 formulae=(
   # Shell
   zsh
-  starship       # prompt — eval "$(starship init zsh)" in zshrc
-  oh-my-posh     # not used but harmless; omz is installed separately below
+  starship   # prompt — eval "$(starship init zsh)" in zshrc
+  oh-my-posh # not used but harmless; omz is installed separately below
 
   # Runtime manager (replaces rbenv + pyenv)
-  mise            # eval "$(mise activate zsh)" in zprofile
+  mise # eval "$(mise activate zsh)" in zprofile
 
   # Editor
   neovim
-  tree-sitter-cli  # needed by nvim treesitter
-  lazygit          # LazyVim git integration
+  tree-sitter-cli # needed by nvim treesitter
+  lazygit         # LazyVim git integration
 
   # Terminal multiplexer
   tmux
-  reattach-to-user-namespace  # tmux clipboard on macOS
+  reattach-to-user-namespace # tmux clipboard on macOS
 
   # Fuzzy finding / search (LazyVim / telescope deps)
   fzf
-  ripgrep   # rg — used by telescope live_grep
-  fd        # used by telescope find_files
+  ripgrep # rg — used by telescope live_grep
+  fd      # used by telescope find_files
 
   # Languages & runtimes
   elixir
@@ -66,14 +66,14 @@ formulae=(
 
   # Git / GitHub
   git
-  gh         # GitHub CLI
-  git-delta  # nicer git diffs (optional but common)
+  gh        # GitHub CLI
+  git-delta # nicer git diffs (optional but common)
 
   # Dev productivity
-  the_silver_searcher  # ag — referenced in .vimrc (ag.vim)
-  ctags                # alias mktag in zshrc
-  thefuck              # README install, alias fuck() in old zshrc
-  wget                 # alias scrape= in zshrc; README install step
+  the_silver_searcher # ag — referenced in .vimrc (ag.vim)
+  ctags               # alias mktag in zshrc
+  thefuck             # README install, alias fuck() in old zshrc
+  wget                # alias scrape= in zshrc; README install step
   jq
   tree
   htop
@@ -96,8 +96,9 @@ done
 
 # ── Casks ─────────────────────────────────────────────────────────────────────
 casks=(
-  ghostty      # terminal — your primary terminal
-  claude-code  # AI coding tool
+  ghostty     # terminal — your primary terminal
+  claude-code # AI coding tool
+  deskflow    # KVM software — share keyboard/mouse across machines
 )
 
 info "Installing Homebrew casks..."
