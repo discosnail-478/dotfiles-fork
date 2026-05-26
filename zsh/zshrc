@@ -12,7 +12,7 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="catppuccin"
 CATPPUCCIN_FLAVOR="mocha"
 CATPPUCCIN_SHOW_TIME=true
-CATPPUCCIN_SHOW_HOSTNAME="never"
+CATPPUCCIN_SHOW_HOSTNAME="ssh"
 
 # ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
 # CASE_SENSITIVE="true"
@@ -71,3 +71,34 @@ export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
 eval "$(starship init zsh)"
+
+# pnpm
+export PNPM_HOME="/Users/thomaswatts/Library/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+# pnpm end
+
+run_skill() {
+    if [ -z "$1" ]; then
+        echo "Error: Please provide a skill name."
+        echo "Usage: run_skill <skill-name>"
+        return 1
+    fi
+
+    local skill_name="$1"
+    local current_dir="$PWD"
+    
+    # Generate a unique suffix using date (YearMonthDay_HourMinuteSecond)
+    local unique_id=$(date +%Y%m%d_%H%M%S)
+    local session_name="skill-${skill_name}-${unique_id}"
+
+    # Spawn tmux, navigate to cwd, run the skill, and keep bash open
+    tmux new-session -d -s "$session_name" "cd '$current_dir' && ./$skill_name; bash"
+
+    echo "Spawned unique tmux session: $session_name"
+  }
+
+# Pi
+export PATH="/Users/thomaswatts/.npm-global/bin:$PATH"

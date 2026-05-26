@@ -24,3 +24,5 @@ gems.tags
 fonts
 
 .zsh/.cmd_history
+
+**/.claude/settings.local.json
