@@ -1,0 +1,28 @@
+#!/bin/bash
+# Called by tmux copy-mode-vi Enter binding. Reads the selection from stdin,
+# parses optional :line suffix, and opens the file in the running nvim of the
+# current window (via its per-pane RPC socket), or splits a new pane if no
+# nvim is running.
+
+SEL=$(cat)
+FILE=$(echo "$SEL" | cut -d: -f1)
+LINE=$(echo "$SEL" | cut -d: -f2)
+
+TARGET_PANE=$(tmux list-panes -F "#{pane_current_command} #{pane_id}" | grep -m1 "nvim" | cut -d" " -f2)
+
+if [ -n "$TARGET_PANE" ]; then
+  CLEAN_ID=$(echo "$TARGET_PANE" | tr -d "%")
+  PIPE_PATH="/tmp/nvim-$CLEAN_ID.pipe"
+  if [ "$LINE" = "$FILE" ] || [ -z "$LINE" ] || ! [ "$LINE" -eq "$LINE" ] 2>/dev/null; then
+    nvim --server "$PIPE_PATH" --remote-send "<C-\\><C-n>:edit $FILE<CR>"
+  else
+    nvim --server "$PIPE_PATH" --remote-send "<C-\\><C-n>:edit +$LINE $FILE<CR>"
+  fi
+  tmux select-pane -t "$TARGET_PANE"
+else
+  if [ "$LINE" = "$FILE" ] || [ -z "$LINE" ] || ! [ "$LINE" -eq "$LINE" ] 2>/dev/null; then
+    tmux split-window -h "nvim $FILE"
+  else
+    tmux split-window -h "nvim +$LINE $FILE"
+  fi
+fi

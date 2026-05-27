@@ -47,17 +47,5 @@
       }
     }
   },
-  "theme": "dark",
-  "mcpServers": {
-    "logseq": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "logseq-mcp"
-      ],
-      "env": {
-        "LOGSEQ_API_TOKEN": "12345"
-      }
-    }
-  }
+  "theme": "dark"
 }
